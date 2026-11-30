@@ -216,11 +216,11 @@ const HTML = `<!doctype html>
     filter: drop-shadow(0 0 .5vh rgba(232,191,69,.85)); }
   @keyframes light { from { opacity: .1; } to { opacity: 1; } }
   .ringtext { position: absolute; text-align: center; }
-  .ringtext b { display: block; font-size: 11.5vh; line-height: .95; font-weight: 700;
+  .ringtext b { display: block; font-size: 11vh; line-height: .95; font-weight: 700;
     background: linear-gradient(180deg, #fff3c4, #e8bf45 60%, #b88f22);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .ringtext span { display: block; font-size: 2.6vh; color: var(--muted); margin-top: .6vh; }
-  .ringtext i { display: block; font-style: normal; font-size: 2.2vh; color: var(--gold); margin-top: .3vh; letter-spacing: .08em; }
+  .ringtext i { display: block; font-style: normal; font-size: 2vh; color: var(--gold); margin-top: .3vh; letter-spacing: .04em; }
 
   .foot { border-top: 1px solid rgba(232,191,69,.28); padding-top: 1.8vh;
     display: grid; grid-template-columns: 1fr 1fr; gap: 1vw; }
@@ -436,8 +436,8 @@ const HTML = `<!doctype html>
   function renderAch() {
     if (!ach) return;
     $("num").textContent = ach.unlocked;
-    $("of").textContent = "of " + ach.total + " achievements";
-    $("pct").textContent = Math.round((ach.total ? ach.unlocked / ach.total : 0) * 100) + "% COMPLETE";
+    $("of").textContent = "of " + ach.total;
+    $("pct").textContent = Math.round((ach.total ? ach.unlocked / ach.total : 0) * 100) + "% complete";
     buildTicks();
     renderFoot();
     renderSpot();
