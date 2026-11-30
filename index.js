@@ -316,7 +316,7 @@ const HTML = `<!doctype html>
     document.body.setAttribute("data-mode", mode);
     $("who").textContent = n.name || "";
     if (mode === "live") {
-      $("badge").textContent = "\\u25CF In the castle now";
+      $("badge").textContent = "\\u25CF Playing now";
       var s = sessionStart(true);
       $("session").textContent = s ? "Session " + fmtDuration(Date.now() - s) : "";
     } else if (mode === "other") {
