@@ -217,27 +217,27 @@ const HTML = `<!doctype html>
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .ringtext span { display: block; font-size: 5.8vh; color: var(--muted); margin-top: .8vh; }
 
-  .stats { display: grid; gap: 5vh; min-width: 0; }
+  .stats { display: grid; gap: 3.6vh; min-width: 0; }
   .stat .v { font-size: 5.8vh; font-weight: 700; color: var(--text); line-height: 1; white-space: nowrap; }
   .stat .k { font-size: 3.5vh; color: var(--gold); margin-top: .8vh; }
 
   /* ---------- bottom banner (one achievement at a time over the art) ---------- */
-  .banner { align-self: end; position: relative; min-width: 0; height: 38vh; overflow: hidden;
+  .banner { align-self: end; position: relative; min-width: 0; height: 33vh; overflow: hidden;
     border-radius: 2.4vh; border: 1px solid rgba(240,200,80,.42); box-shadow: 0 1.5vh 5vh rgba(0,0,0,.5);
-    background: linear-gradient(90deg, rgba(10,8,18,.70), rgba(10,8,18,.86)); }
+    background: linear-gradient(90deg, rgba(10,8,18,.42), rgba(10,8,18,.58)); text-shadow: 0 .2vh 1vh rgba(0,0,0,.85); }
   .banner::before { content: ""; position: absolute; left: 6%; right: 6%; top: 0; height: .45vh;
     background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .spot { position: absolute; inset: 0; display: flex; align-items: center; gap: 1.8vw; padding: 2.4vh 1.8vw; }
-  .spot .ico { width: 27vh; height: 27vh; border-radius: 2.4vh; border-width: 3px; }
+  .spot { position: absolute; inset: 0; display: flex; align-items: center; gap: 1.8vw; padding: 1.8vh 1.8vw; }
+  .spot .ico { width: 23vh; height: 23vh; border-radius: 2.4vh; border-width: 3px; }
   .stext { flex: 1; min-width: 0; overflow: hidden; }
   .tag { font-size: 3.8vh; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-  .name { font-size: 7.8vh; line-height: 1.05; font-weight: 700; margin-top: .6vh;
+  .name { font-size: 7.2vh; line-height: 1.05; font-weight: 700; margin-top: .6vh;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .desc { font-size: 4.8vh; line-height: 1.2; color: #e8dcc0; margin-top: .8vh;
+  .desc { font-size: 4.5vh; line-height: 1.2; color: #e8dcc0; margin-top: .8vh;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .desc.none { font-style: italic; opacity: .85; }
   .rar { flex: none; text-align: right; }
-  .rar b { display: block; font-size: 12.5vh; line-height: 1; color: var(--gold); font-weight: 700; }
+  .rar b { display: block; font-size: 11.5vh; line-height: 1; color: var(--gold); font-weight: 700; }
   .rar span { display: block; font-size: 3.9vh; line-height: 1.15; color: var(--text); margin-top: .4vh; }
   .bar { position: absolute; left: 0; bottom: 0; height: .8vh; width: 100%;
     background: linear-gradient(90deg, var(--gold), rgba(232,191,69,0));
@@ -266,6 +266,7 @@ const HTML = `<!doctype html>
         <div class="stats">
           <div class="stat"><div class="v" id="ptTotal">&ndash;</div><div class="k">Total playtime</div></div>
           <div class="stat"><div class="v" id="pt2w">&ndash;</div><div class="k">Last 2 weeks</div></div>
+          <div class="stat"><div class="v" id="lastUnlock">&ndash;</div><div class="k">Last achievement</div></div>
         </div>
       </div>
     </section>
@@ -324,6 +325,19 @@ const HTML = `<!doctype html>
   function fmtHM(min) {
     if (min === null || min === undefined) return "\\u2013";
     return Math.floor(min / 60) + "h " + (min % 60) + "m";
+  }
+  function agoText(sec) {
+    if (!sec) return "\\u2013";
+    var d = Math.floor((Date.now() / 1000 - sec) / 86400);
+    if (d <= 0) return "Today";
+    if (d === 1) return "Yesterday";
+    if (d < 60) return d + " days ago";
+    return Math.floor(d / 30) + " months ago";
+  }
+  function renderLastUnlock() {
+    var t = 0, l = (ach && ach.list) || [];
+    for (var i = 0; i < l.length; i++) if (l[i].done && l[i].time > t) t = l[i].time;
+    $("lastUnlock").textContent = agoText(t);
   }
   function pctText(p) { return p === null || p === undefined ? "" : p.toFixed(1) + "%"; }
   function descOf(a) { return a.hidden ? "Hidden achievement" : (a.desc || "No description from Steam"); }
@@ -415,7 +429,7 @@ const HTML = `<!doctype html>
       .catch(function (e) { $("err").textContent = "Steam: " + e.message; });
   }
   function loadAch() {
-    getJson("/api/achievements").then(function (a) { ach = a; renderAch(); })
+    getJson("/api/achievements").then(function (a) { ach = a; renderAch(); renderLastUnlock(); })
       .catch(function (e) { $("err").textContent = "Achievements: " + e.message; });
     getJson("/api/playtime").then(renderPlaytime).catch(function () {});
   }
