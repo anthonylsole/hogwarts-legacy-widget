@@ -104,117 +104,190 @@ const HTML = `<!doctype html>
 <title>Hogwarts Legacy</title>
 <style>
   :root {
-    --bg: #07060c; --panel: #120f1b; --panel2: #191425; --gold: #e0b93e; --gold-dim: #7d6620;
-    --burgundy: #8c2434; --text: #f3ead2; --muted: #a39881;
+    --bg: #07060c; --gold: #e8bf45; --gold-dim: #8a6f22; --burgundy: #9b2638;
+    --text: #f6edd5; --muted: #b3a78d;
   }
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text);
-    font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; overflow: hidden; }
-  body {
-    display: grid; grid-template-columns: 31% 1fr; gap: 2.6vh; padding: 3vh 1.6vw;
+  html, body { width: 100%; height: 100%; overflow: hidden; color: var(--text);
+    font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
     background:
-      radial-gradient(60% 90% at 12% 0%, rgba(140,36,52,.28) 0%, transparent 70%),
-      radial-gradient(50% 80% at 100% 100%, rgba(224,185,62,.10) 0%, transparent 70%),
-      var(--bg);
-  }
-  .card { position: relative; background: linear-gradient(160deg, var(--panel2), var(--panel));
-    border: 1px solid var(--gold-dim); border-radius: 2.2vh; padding: 3.4vh 1.6vw;
-    display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
-  .card::before { content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: .5vh;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .85; }
-  [data-mode="live"] .left { box-shadow: 0 0 4vh rgba(224,185,62,.30); border-color: var(--gold); }
+      radial-gradient(55% 90% at 10% 0%, rgba(155,38,56,.45) 0%, transparent 70%),
+      radial-gradient(60% 90% at 100% 100%, rgba(232,191,69,.16) 0%, transparent 70%),
+      var(--bg); }
 
-  /* left card */
-  .eyebrow { font-size: 2.2vh; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-dim); }
-  h1 { font-size: 6.6vh; line-height: 1.05; color: var(--gold); font-weight: 600; margin-top: .8vh; }
-  .who { font-size: 2.8vh; color: var(--muted); margin-top: 1vh; }
-  .status { display: flex; align-items: center; gap: 1.2vw; margin-top: 2.2vh; flex-wrap: wrap; }
-  .badge { display: inline-block; padding: 1vh 1.4vw; border-radius: 99px; font-size: 2.9vh;
-    border: 1px solid var(--gold-dim); color: var(--muted); }
-  [data-mode="live"] .badge { color: #1b1404; background: var(--gold); border-color: var(--gold);
-    animation: pulse 2.6s ease-in-out infinite; }
+  /* ---------- atmosphere ---------- */
+  .bg { position: fixed; inset: -5%; background-size: cover; background-position: center 25%;
+    opacity: 0; filter: saturate(.45) brightness(.55);
+    transition: opacity 1.8s ease, filter 1.8s ease;
+    animation: drift 70s ease-in-out infinite alternate; }
+  .bg.on { opacity: 1; }
+  [data-mode="live"] .bg { filter: saturate(1.15) brightness(.9); }
+  @keyframes drift { from { transform: scale(1.04) translate3d(-1.2%, 0, 0); }
+                     to   { transform: scale(1.13) translate3d(1.2%, -1%, 0); } }
+  .veil { position: fixed; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(7,6,12,.90) 0%, rgba(7,6,12,.60) 40%, rgba(7,6,12,.72) 100%),
+      radial-gradient(120% 100% at 50% 120%, rgba(7,6,12,.85) 0%, transparent 60%); }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  main { position: relative; height: 100%; display: grid; grid-template-columns: 30% 1fr;
+    gap: 2.4vh 1.5vw; padding: 3vh 1.6vw; }
+  .glass { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0;
+    overflow: hidden; padding: 3.2vh 1.6vw; border-radius: 2.4vh;
+    background: linear-gradient(165deg, rgba(26,19,38,.72), rgba(12,9,19,.70));
+    border: 1px solid rgba(232,191,69,.34); box-shadow: 0 1.5vh 5vh rgba(0,0,0,.45); }
+  .glass::before { content: ""; position: absolute; left: 6%; right: 6%; top: 0; height: .45vh;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  [data-mode="live"] .left { border-color: var(--gold); box-shadow: 0 0 5vh rgba(232,191,69,.28), 0 1.5vh 5vh rgba(0,0,0,.45); }
+
+  /* ---------- left ---------- */
+  .eyebrow { font-size: 2vh; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-dim); }
+  h1 { font-size: 7.6vh; line-height: 1.02; font-weight: 700; margin-top: .6vh; white-space: nowrap;
+    background: linear-gradient(180deg, #fff3c4 0%, #e8bf45 55%, #b88f22 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .who { font-size: 2.7vh; color: var(--muted); margin-top: .8vh; }
+  .status { display: flex; align-items: center; gap: 1.2vw; margin-top: 2vh; flex-wrap: wrap; }
+  .badge { padding: .9vh 1.3vw; border-radius: 99px; font-size: 2.8vh;
+    border: 1px solid var(--gold-dim); color: var(--muted); background: rgba(0,0,0,.25); }
+  [data-mode="live"] .badge { color: #1b1404; background: linear-gradient(180deg, #f6d874, #d8ac2f);
+    border-color: var(--gold); animation: pulse 2.6s ease-in-out infinite; }
   [data-mode="other"] .badge { color: var(--text); border-color: var(--burgundy); }
-  .session { font-size: 2.9vh; color: var(--text); }
-  @keyframes pulse { 50% { box-shadow: 0 0 2.6vh var(--gold); } }
+  .session { font-size: 2.8vh; }
+  @keyframes pulse { 50% { box-shadow: 0 0 3vh var(--gold); } }
 
-  .ringwrap { position: relative; flex: 1; display: flex; align-items: center;
-    justify-content: center; min-height: 0; }
-  svg { width: 40vh; height: 40vh; max-width: 100%; filter: drop-shadow(0 0 1.4vh rgba(224,185,62,.35)); }
+  .ringwrap { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  svg.ring { width: 41vh; height: 41vh; max-width: 100%; overflow: visible; }
+  .tick { stroke: #2f2742; stroke-width: 3.1; stroke-linecap: round; }
+  .tick.on { stroke: #f2c94c; animation: light .7s ease both;
+    filter: drop-shadow(0 0 .5vh rgba(232,191,69,.85)); }
+  @keyframes light { from { opacity: .1; } to { opacity: 1; } }
   .ringtext { position: absolute; text-align: center; }
-  .ringtext b { display: block; font-size: 9vh; line-height: 1; color: var(--gold); font-weight: 600; }
-  .ringtext span { display: block; font-size: 2.6vh; color: var(--muted); margin-top: 1vh; }
+  .ringtext b { display: block; font-size: 13vh; line-height: .95; font-weight: 700;
+    background: linear-gradient(180deg, #fff3c4, #e8bf45 60%, #b88f22);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .ringtext span { display: block; font-size: 2.9vh; color: var(--muted); margin-top: .8vh; }
+  .ringtext i { display: block; font-style: normal; font-size: 2.4vh; color: var(--gold); margin-top: .4vh; letter-spacing: .08em; }
 
-  .latest { border-top: 1px solid rgba(125,102,32,.45); padding-top: 2vh; min-height: 9vh; }
-  .latest .k { font-size: 2vh; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dim); }
-  .latest .v { font-size: 3vh; margin-top: .6vh; color: var(--text); white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis; }
-  .latest .t { font-size: 2.3vh; color: var(--muted); margin-top: .3vh; }
+  .latest { border-top: 1px solid rgba(232,191,69,.28); padding-top: 1.8vh; min-height: 10vh; }
+  .latest .k { font-size: 1.9vh; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-dim); }
+  .latest .v { font-size: 3.1vh; margin-top: .6vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .latest .t { font-size: 2.2vh; color: var(--muted); margin-top: .2vh; }
 
-  /* right card */
-  .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.4vh; }
-  h2 { font-size: 4.4vh; color: var(--gold); font-weight: 600; }
-  .head small { font-size: 2.6vh; color: var(--muted); }
-  #list { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(3, 1fr); gap: 2.2vh 1.4vw; list-style: none; padding: 0; }
-  #list li { display: flex; flex-direction: column; justify-content: center; min-width: 0;
-    padding: 1.4vh 1.4vw; border-radius: 1.6vh; border: 1px solid rgba(125,102,32,.35);
-    border-left: .8vh solid var(--burgundy);
-    background: linear-gradient(120deg, rgba(140,36,52,.16), rgba(255,255,255,.02));
+  /* ---------- right ---------- */
+  .head { display: flex; align-items: baseline; gap: 1.4vw; margin-bottom: 2.2vh; }
+  .head .eyebrow { color: var(--gold); font-size: 2.3vh; }
+  .head .count { margin-left: auto; font-size: 2.8vh; color: var(--muted); }
+  .stage { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5vw; }
+
+  .spot { position: relative; overflow: hidden; border-radius: 2vh; padding: 3.6vh 2.2vw;
+    display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(135deg, rgba(155,38,56,.62), rgba(28,19,40,.55) 65%);
+    border: 1px solid rgba(232,191,69,.5); }
+  .spot .star { position: absolute; right: 1.2vw; top: -2vh; font-size: 34vh; line-height: 1;
+    color: rgba(232,191,69,.09); pointer-events: none; }
+  .spot::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; left: -30%;
+    background: linear-gradient(100deg, transparent, rgba(255,240,190,.13), transparent);
+    transform: skewX(-18deg); animation: sweep 9s ease-in-out infinite; }
+  @keyframes sweep { 0%, 55% { left: -30%; } 100% { left: 120%; } }
+  .tag { font-size: 2.1vh; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  .name { font-size: 7.8vh; line-height: 1.04; font-weight: 700; margin-top: 1.8vh; }
+  .desc { font-size: 3.7vh; line-height: 1.3; color: #ddd0b3; margin-top: 2.2vh; max-width: 92%; }
+  .desc.none { font-style: italic; opacity: .75; }
+  .bar { position: absolute; left: 0; bottom: 0; height: .7vh; width: 100%;
+    background: linear-gradient(90deg, var(--gold), rgba(232,191,69,0));
+    transform-origin: left; animation: fill 9s linear both; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .swap .tag, .swap .name, .swap .desc { animation: rise .8s ease both; }
+  .swap .name { animation-delay: .06s; } .swap .desc { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.4vh); } to { opacity: 1; transform: none; } }
+
+  .stack { display: grid; grid-template-rows: repeat(4, 1fr); gap: 1.7vh; min-height: 0; }
+  .row { display: flex; align-items: center; gap: 1.1vw; padding: 0 1.2vw; min-width: 0;
+    border-radius: 1.7vh; background: rgba(255,255,255,.045); border: 1px solid rgba(232,191,69,.2);
     animation: rise .7s ease both; }
-  #list li:nth-child(2n) { animation-delay: .06s; }
-  #list li:nth-child(3n) { animation-delay: .12s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(1.2vh); } to { opacity: 1; transform: none; } }
-  li .n { font-size: 3.7vh; line-height: 1.12; color: var(--text); font-weight: 600; }
-  li .d { font-size: 2.7vh; line-height: 1.25; color: var(--muted); margin-top: .8vh;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  li .d.hidden { font-style: italic; opacity: .8; }
-  .dots { display: flex; gap: .8vh; align-items: center; }
-  .dot { width: 1.3vh; height: 1.3vh; border-radius: 50%; background: #3a3046; }
-  .dot.on { background: var(--gold); }
+  .row:nth-child(2) { animation-delay: .07s; } .row:nth-child(3) { animation-delay: .14s; }
+  .row:nth-child(4) { animation-delay: .21s; }
+  .row .no { font-size: 4.6vh; font-weight: 700; color: var(--gold-dim); min-width: 4.4vh; text-align: center; }
+  .row .txt { min-width: 0; }
+  .row .n { font-size: 3vh; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .d { font-size: 2.3vh; color: var(--muted); margin-top: .3vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .d.none { font-style: italic; opacity: .75; }
   .err { position: fixed; bottom: .6vh; right: 1.2vw; font-size: 1.8vh; color: #d39a9a; }
+  @media (prefers-reduced-motion: reduce) { .bg, .spot::after, .badge { animation: none !important; } }
 </style>
 </head>
 <body data-mode="idle">
-  <section class="card left">
-    <div class="eyebrow">Achievements</div>
-    <h1>Hogwarts Legacy</h1>
-    <div class="who" id="who">&nbsp;</div>
-    <div class="status">
-      <span class="badge" id="badge">Loading&hellip;</span>
-      <span class="session" id="session"></span>
-    </div>
-    <div class="ringwrap">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f4d675"></stop>
-            <stop offset="1" stop-color="#b8901f"></stop>
-          </linearGradient>
-        </defs>
-        <circle cx="60" cy="60" r="52" fill="none" stroke="#262034" stroke-width="9"></circle>
-        <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#g)" stroke-width="9"
-          stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 60 60)"></circle>
-      </svg>
-      <div class="ringtext"><b id="count">&ndash;</b><span id="of">achievements</span></div>
-    </div>
-    <div class="latest" id="latest" style="visibility:hidden">
-      <div class="k">Latest unlock</div>
-      <div class="v" id="latestName"></div>
-      <div class="t" id="latestDate"></div>
-    </div>
-  </section>
-  <section class="card">
-    <div class="head">
-      <h2>Still to earn</h2>
-      <div class="dots" id="dots"></div>
-      <small id="page"></small>
-    </div>
-    <ul id="list"></ul>
-  </section>
+  <div class="bg" id="bg"></div>
+  <div class="veil"></div>
+  <canvas id="fx"></canvas>
+  <main>
+    <section class="glass left">
+      <div class="eyebrow">Achievements</div>
+      <h1>Hogwarts Legacy</h1>
+      <div class="who" id="who">&nbsp;</div>
+      <div class="status">
+        <span class="badge" id="badge">Loading&hellip;</span>
+        <span class="session" id="session"></span>
+      </div>
+      <div class="ringwrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fbe28a"></stop>
+              <stop offset="1" stop-color="#c9992a"></stop>
+            </linearGradient>
+          </defs>
+          <g id="ticks"></g>
+        </svg>
+        <div class="ringtext"><b id="num">&ndash;</b><span id="of">of 45</span><i id="pct"></i></div>
+      </div>
+      <div class="latest" id="latest" style="visibility:hidden">
+        <div class="k">Latest unlock</div>
+        <div class="v" id="latestName"></div>
+        <div class="t" id="latestDate"></div>
+      </div>
+    </section>
+
+    <section class="glass">
+      <div class="head">
+        <span class="eyebrow">Still to earn</span>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="stage">
+        <div class="spot swap" id="spot">
+          <div class="star">&#10022;</div>
+          <div class="tag" id="sTag"></div>
+          <div class="name" id="sName"></div>
+          <div class="desc" id="sDesc"></div>
+          <div class="bar" id="bar"></div>
+        </div>
+        <div class="stack" id="stack"></div>
+      </div>
+    </section>
+  </main>
   <div class="err" id="err"></div>
 <script>
   var $ = function (id) { return document.getElementById(id); };
-  var ach = null, page = 0, PER = 6, CIRC = 2 * Math.PI * 52;
+  var NS = "http://www.w3.org/2000/svg";
+  var ach = null, spot = 0, tickKey = "", SPOT_MS = 9000;
+
+  /* Game art from Steam's CDN. Tries a few known locations; if none load, the
+     built-in gradient stays. */
+  var ART = [
+    "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/990080/library_hero.jpg",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/library_hero.jpg",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg"
+  ];
+  function loadArt(i) {
+    if (i >= ART.length) return;
+    var im = new Image();
+    im.onload = function () {
+      $("bg").style.backgroundImage = "url(" + ART[i] + ")";
+      $("bg").classList.add("on");
+    };
+    im.onerror = function () { loadArt(i + 1); };
+    im.src = ART[i];
+  }
 
   function getJson(path) {
     return fetch(path, { cache: "no-store" }).then(function (r) {
@@ -233,7 +306,6 @@ const HTML = `<!doctype html>
       return s;
     } catch (e) { return null; }
   }
-
   function fmtDuration(ms) {
     var m = Math.floor(ms / 60000), h = Math.floor(m / 60);
     return h > 0 ? h + "h " + (m % 60) + "m" : m + "m";
@@ -258,6 +330,25 @@ const HTML = `<!doctype html>
     }
   }
 
+  /* One tick per achievement, in game order. Gold = unlocked. */
+  function buildTicks() {
+    var key = ach.unlocked + "/" + ach.total;
+    if (key === tickKey) return;
+    tickKey = key;
+    var g = $("ticks");
+    while (g.firstChild) g.removeChild(g.firstChild);
+    var n = ach.list.length;
+    ach.list.forEach(function (a, i) {
+      var ang = (i / n) * 2 * Math.PI - Math.PI / 2, c = Math.cos(ang), s = Math.sin(ang);
+      var l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", 60 + c * 43); l.setAttribute("y1", 60 + s * 43);
+      l.setAttribute("x2", 60 + c * 55); l.setAttribute("y2", 60 + s * 55);
+      l.setAttribute("class", "tick" + (a.done ? " on" : ""));
+      if (a.done) l.style.animationDelay = (i * 45) + "ms";
+      g.appendChild(l);
+    });
+  }
+
   function renderLatest() {
     var done = ach.list.filter(function (a) { return a.done && a.time; });
     if (!done.length) { $("latest").style.visibility = "hidden"; return; }
@@ -270,34 +361,53 @@ const HTML = `<!doctype html>
 
   function renderAch() {
     if (!ach) return;
-    $("count").textContent = ach.unlocked + " / " + ach.total;
-    var frac = ach.total ? ach.unlocked / ach.total : 0;
-    $("arc").setAttribute("stroke-dasharray", (CIRC * frac) + " " + CIRC);
-    $("of").textContent = Math.round(frac * 100) + "% unlocked";
+    $("num").textContent = ach.unlocked;
+    $("of").textContent = "of " + ach.total + " achievements";
+    $("pct").textContent = Math.round((ach.total ? ach.unlocked / ach.total : 0) * 100) + "% COMPLETE";
+    buildTicks();
     renderLatest();
+    renderSpot();
+  }
 
+  function renderSpot() {
+    if (!ach) return;
     var locked = ach.list.filter(function (a) { return !a.done; });
-    var pages = Math.max(1, Math.ceil(locked.length / PER));
-    if (page >= pages) page = 0;
-
-    var ul = $("list");
-    while (ul.firstChild) ul.removeChild(ul.firstChild);
-    locked.slice(page * PER, page * PER + PER).forEach(function (a) {
-      var li = document.createElement("li");
-      var n = document.createElement("div"); n.className = "n"; n.textContent = a.name;
-      var d = document.createElement("div"); d.className = "d" + (a.desc ? "" : " hidden");
-      d.textContent = a.desc || "No description from Steam";
-      li.appendChild(n); li.appendChild(d); ul.appendChild(li);
-    });
-
-    var dots = $("dots");
-    while (dots.firstChild) dots.removeChild(dots.firstChild);
-    for (var i = 0; i < pages; i++) {
-      var dot = document.createElement("span");
-      dot.className = "dot" + (i === page ? " on" : "");
-      dots.appendChild(dot);
+    $("count").textContent = locked.length ? locked.length + " left" : "";
+    var stack = $("stack");
+    while (stack.firstChild) stack.removeChild(stack.firstChild);
+    if (!locked.length) {
+      $("sTag").textContent = "Complete";
+      $("sName").textContent = "Every achievement unlocked";
+      $("sDesc").textContent = "";
+      return;
     }
-    $("page").textContent = locked.length ? locked.length + " left" : "All done!";
+    spot = spot % locked.length;
+    var a = locked[spot];
+    $("sTag").textContent = "Up next  \\u00B7  " + (spot + 1) + " of " + locked.length;
+    $("sName").textContent = a.name;
+    var d = $("sDesc");
+    d.textContent = a.desc || "No description from Steam";
+    d.className = "desc" + (a.desc ? "" : " none");
+
+    // restart entrance + progress-bar animations
+    var sp = $("spot"), bar = $("bar");
+    sp.classList.remove("swap"); bar.style.animation = "none";
+    void sp.offsetWidth;
+    sp.classList.add("swap"); bar.style.animation = "";
+
+    var more = Math.min(4, locked.length - 1);
+    for (var k = 1; k <= more; k++) {
+      var b = locked[(spot + k) % locked.length];
+      var row = document.createElement("div"); row.className = "row";
+      var no = document.createElement("div"); no.className = "no";
+      no.textContent = String((spot + k) % locked.length + 1);
+      var txt = document.createElement("div"); txt.className = "txt";
+      var n = document.createElement("div"); n.className = "n"; n.textContent = b.name;
+      var dd = document.createElement("div"); dd.className = "d" + (b.desc ? "" : " none");
+      dd.textContent = b.desc || "No description from Steam";
+      txt.appendChild(n); txt.appendChild(dd); row.appendChild(no); row.appendChild(txt);
+      stack.appendChild(row);
+    }
   }
 
   function tickNow() {
@@ -309,10 +419,39 @@ const HTML = `<!doctype html>
       .catch(function (e) { $("err").textContent = "Achievements: " + e.message; });
   }
 
+  /* Drifting golden embers (original effect, light on CPU). */
+  (function () {
+    var cv = $("fx"), cx = cv.getContext("2d"), W = 0, H = 0, P = [], N = 38;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+    function mk(init) {
+      return { x: Math.random() * W, y: init ? Math.random() * H : H + 20,
+        r: 1 + Math.random() * 2.6, vy: .25 + Math.random() * .7, vx: (Math.random() - .5) * .3,
+        ph: Math.random() * 6.28, sp: .01 + Math.random() * .03 };
+    }
+    size(); window.addEventListener("resize", size);
+    for (var i = 0; i < N; i++) P.push(mk(true));
+    function frame() {
+      cx.clearRect(0, 0, W, H);
+      for (var i = 0; i < N; i++) {
+        var p = P[i]; p.y -= p.vy; p.x += p.vx + Math.sin(p.ph) * .25; p.ph += p.sp;
+        if (p.y < -20) P[i] = mk(false);
+        var a = .25 + .55 * Math.abs(Math.sin(p.ph * 1.7));
+        cx.globalAlpha = a * .22; cx.fillStyle = "#ffd36a";
+        cx.beginPath(); cx.arc(p.x, p.y, p.r * 3.2, 0, 6.2832); cx.fill();
+        cx.globalAlpha = a; cx.fillStyle = "#fff0b8";
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832); cx.fill();
+      }
+      if (!still) requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+
+  loadArt(0);
   tickNow(); loadAch();
   setInterval(tickNow, 20000);
   setInterval(loadAch, 600000);
-  setInterval(function () { page++; renderAch(); }, 12000);
+  setInterval(function () { spot++; renderSpot(); }, SPOT_MS);
 </script>
 </body>
 </html>`;
