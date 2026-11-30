@@ -1,0 +1,11 @@
+{
+  "name": "hogwarts-legacy-widget",
+  "main": "index.js",
+  "compatibility_date": "2025-01-01",
+  "vars": {
+    "STEAM_ID": "76561198856595649"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
